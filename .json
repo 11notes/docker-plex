@@ -3,7 +3,7 @@
   "name": "plex",
   "root": "/plex",
   "semver": {
-    "version": "1.43.5"
+    "version": "1.43.6"
   },
   "grype": {
     "fail": false
