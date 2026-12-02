@@ -24,5 +24,7 @@
         "plexinc/pms-docker"
       ]
     }
-  }
+  },
+  "unraid": true,
+  "nobody": true
 }

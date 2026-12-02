@@ -3,8 +3,7 @@
 # ╚═════════════════════════════════════════════════════╝
 # GLOBAL
   ARG BUILD_BIN=/plex.deb \
-      APP_VERSION=1.42.1
-
+      APP_VERSION=0
 
 # :: FOREIGN IMAGES
   FROM 11notes/util:bin AS util-bin
@@ -35,7 +34,7 @@
     gpg --import /key.txt;
 
   RUN set -ex; \
-    BUILD_VERSION=$(curl -s https://plex.tv/api/downloads/5.json | jq -r '.computer.Linux.version'); \
+    BUILD_VERSION=$(curl -fsSL --retry 3 https://plex.tv/api/downloads/5.json | jq -r '.computer.Linux.version'); \
     eleven log info "found build ${BUILD_VERSION}"; \
     if echo ${BUILD_VERSION} | grep -q ${APP_VERSION}; then \
       case "${TARGETARCH}${TARGETVARIANT}" in \
